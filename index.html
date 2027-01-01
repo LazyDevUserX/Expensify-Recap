@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Financial Year — 2026 Wrapped</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Mobile Header -->
+  <header class="mobile-header">
+    <button class="icon-btn" id="mobileMenuBtn" aria-label="Open navigation">
+      <i data-lucide="menu"></i>
+    </button>
+    <div class="brand-compact">
+      <span class="brand-dot"></span>
+      <span>2026 Wrapped</span>
+    </div>
+    <button class="icon-btn" id="themeToggleMobile" aria-label="Toggle theme">
+      <i data-lucide="sun-moon"></i>
+    </button>
+  </header>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- Sidebar Navigation -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-badge">৳</div>
+      <div>
+        <div class="brand-title">Financial Year</div>
+        <div class="brand-sub">2026 WRAPPED</div>
+      </div>
+      <button class="icon-btn mobile-close" id="mobileCloseBtn" aria-label="Close navigation">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+
+    <div class="sidebar-actions">
+      <label class="btn btn-primary btn-sm full-width" for="jsonFileInput">
+        <i data-lucide="upload"></i>
+        <span>Import Backup</span>
+      </label>
+      <input type="file" id="jsonFileInput" accept=".json,application/json" hidden />
+    </div>
+
+    <nav class="sidebar-nav" id="sidebarNav">
+      <a href="#section-welcome" class="nav-link active" data-section="section-welcome">
+        <i data-lucide="sparkles"></i><span>01 Welcome</span>
+      </a>
+      <a href="#section-overview" class="nav-link" data-section="section-overview">
+        <i data-lucide="layout-dashboard"></i><span>02 Overview</span>
+      </a>
+      <a href="#section-categories" class="nav-link" data-section="section-categories">
+        <i data-lucide="pie-chart"></i><span>03 Where It Went</span>
+      </a>
+      <a href="#section-monthly" class="nav-link" data-section="section-monthly">
+        <i data-lucide="calendar-range"></i><span>04 Monthly Journey</span>
+      </a>
+      <a href="#section-personality" class="nav-link" data-section="section-personality">
+        <i data-lucide="fingerprint"></i><span>05 Personality</span>
+      </a>
+      <a href="#section-outings" class="nav-link" data-section="section-outings">
+        <i data-lucide="coffee"></i><span>06 Outing Report</span>
+      </a>
+      <a href="#section-savings" class="nav-link" data-section="section-savings">
+        <i data-lucide="piggy-bank"></i><span>07 Savings Report</span>
+      </a>
+      <a href="#section-lending" class="nav-link" data-section="section-lending">
+        <i data-lucide="handshake"></i><span>08 Lending Dept.</span>
+      </a>
+      <a href="#section-accounts" class="nav-link" data-section="section-accounts">
+        <i data-lucide="wallet"></i><span>09 Accounts</span>
+      </a>
+      <a href="#section-moments" class="nav-link" data-section="section-moments">
+        <i data-lucide="trophy"></i><span>10 Biggest Moments</span>
+      </a>
+      <a href="#section-discipline" class="nav-link" data-section="section-discipline">
+        <i data-lucide="shield-check"></i><span>11 Discipline Score</span>
+      </a>
+      <a href="#section-better" class="nav-link" data-section="section-better">
+        <i data-lucide="flame"></i><span>12 Do Better</span>
+      </a>
+      <a href="#section-future" class="nav-link" data-section="section-future">
+        <i data-lucide="trending-up"></i><span>13 Financial Future</span>
+      </a>
+      <a href="#section-ledger" class="nav-link" data-section="section-ledger">
+        <i data-lucide="list"></i><span>Transactions</span>
+      </a>
+      <a href="#section-methodology" class="nav-link" data-section="section-methodology">
+        <i data-lucide="book-open"></i><span>Methodology</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="footer-btn-row">
+        <button class="btn btn-ghost btn-sm" id="exportCsvBtn" title="Export processed transactions to CSV">
+          <i data-lucide="download"></i> CSV
+        </button>
+        <button class="btn btn-ghost btn-sm" id="exportPdfBtn" title="Print / Save as PDF">
+          <i data-lucide="printer"></i> PDF
+        </button>
+        <button class="icon-btn" id="themeToggleDesktop" title="Toggle Dark/Light Theme">
+          <i data-lucide="sun-moon"></i>
+        </button>
+      </div>
+      <button class="btn btn-danger-ghost btn-sm full-width" id="resetDataBtn">
+        <i data-lucide="trash-2"></i> Reset Imported Data
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content" id="mainContent">
+    <!-- Import / Empty State Screen -->
+    <section id="emptyState" class="empty-state">
+      <div class="empty-card glass">
+        <div class="empty-glow"></div>
+        <div class="pill-tag">100% Local &amp; Private • Browser-Only Processing</div>
+        <h1 class="hero-title">YOUR MONEY. YOUR YEAR.<br /><span class="gradient-text">YOUR STORY.</span></h1>
+        <p class="hero-subtitle">
+          Upload your Expensy / Expensify JSON backup to transform raw transactions into an interactive,
+          accurate <strong>2026 Financial Wrapped</strong> report. No server, no login, no invented numbers.
+        </p>
+
+        <div class="drop-zone" id="dropZone">
+          <i data-lucide="file-json" class="drop-icon"></i>
+          <p class="drop-title">Drop your <code>2026.json</code> backup here</p>
+          <p class="drop-sub">or click below to browse from your device</p>
+          <div class="drop-actions">
+            <label class="btn btn-primary" for="jsonFileInputEmpty">
+              <i data-lucide="upload"></i> Choose JSON File
+            </label>
+            <input type="file" id="jsonFileInputEmpty" accept=".json,application/json" hidden />
+            <button class="btn btn-secondary" id="loadDemoBtn">
+              <i data-lucide="play"></i> Try Demo Mode
+            </button>
+          </div>
+        </div>
+
+        <div class="import-notes">
+          <div><i data-lucide="shield"></i> Internal transfers between Pouch, Reserve, Money Bag, BRAC, bKash &amp; Ammu are automatically excluded from income/expense.</div>
+          <div><i data-lucide="check-circle-2"></i> Duplicate transactions &amp; pass-through entries (e.g., Monir tuition) are flagged and handled transparently.</div>
+          <div><i data-lucide="database"></i> All calculations run locally in JavaScript. Nothing leaves your browser.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dashboard Shell (shown after import) -->
+    <div id="dashboardShell" class="dashboard-shell hidden">
+      <!-- Top Filter & Validation Bar -->
+      <div class="topbar glass">
+        <div class="topbar-left">
+          <span class="status-pill" id="dataModeBadge">
+            <span class="status-dot"></span> Live Backup
+          </span>
+          <span class="period-badge" id="reportingPeriodBadge">—</span>
+        </div>
+        <div class="topbar-filters">
+          <select id="globalMonthFilter" class="control-select" aria-label="Filter by month">
+            <option value="all">All Months</option>
+          </select>
+          <select id="globalAccountFilter" class="control-select" aria-label="Filter by account">
+            <option value="all">All Accounts</option>
+          </select>
+          <select id="globalCategoryFilter" class="control-select" aria-label="Filter by category">
+            <option value="all">All Categories</option>
+          </select>
+          <button class="btn btn-secondary btn-sm" id="validationModalBtn">
+            <i data-lucide="clipboard-check"></i> Data Report
+          </button>
+        </div>
+      </div>
+
+      <!-- SECTION 01: WELCOME -->
+      <section id="section-welcome" class="wrapped-section reveal">
+        <div class="welcome-hero glass">
+          <div class="welcome-eyebrow">PERSONAL FINANCE ANNUAL REPORT</div>
+          <h1 class="hero-title">YOUR MONEY. YOUR YEAR.<br /><span class="gradient-text">YOUR STORY.</span></h1>
+          <h2 class="welcome-year">2026 FINANCIAL WRAPPED</h2>
+
+          <div class="welcome-stats-grid" id="welcomeStatsGrid">
+            <div class="welcome-stat">
+              <div class="welcome-stat-value" id="wPeriod">—</div>
+              <div class="welcome-stat-label">Reporting Period</div>
+            </div>
+            <div class="welcome-stat">
+              <div class="welcome-stat-value" id="wTxCount">0</div>
+              <div class="welcome-stat-label">Transactions Analyzed</div>
+            </div>
+            <div class="welcome-stat">
+              <div class="welcome-stat-value" id="wAccountCount">0</div>
+              <div class="welcome-stat-label">Active Accounts</div>
+            </div>
+            <div class="welcome-stat">
+              <div class="welcome-stat-value" id="wDaysCovered">0</div>
+              <div class="welcome-stat-label">Days Covered</div>
+            </div>
+          </div>
+
+          <div class="welcome-cta-row">
+            <a href="#section-overview" class="btn btn-primary btn-lg">
+              <span>Explore My Year</span>
+              <i data-lucide="arrow-down"></i>
+            </a>
+            <button class="btn btn-secondary btn-lg" id="openStoryBtn">
+              <i data-lucide="play-circle"></i>
+              <span>Play Wrapped Story</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 02: FINANCIAL OVERVIEW -->
+      <section id="section-overview" class="wrapped-section reveal">
+        <div class="section-header">
+          <div>
+            <div class="section-tag">SECTION 02</div>
+            <h2 class="section-title">Financial Overview</h2>
+            <p class="section-desc">Core cash flow &amp; savings metrics with internal transfers and pass-through entries strictly separated.</p>
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="kpiGrid"></div>
+      </section>
+
+      <!-- SECTION 03: WHERE DID MY MONEY GO? -->
+      <section id="section-categories" class="wrapped-section reveal">
+        <div class="section-header">
+          <div>
+            <div class="section-tag">SECTION 03</div>
+            <h2 class="section-title">Where Did My Money Go?</h2>
+            <p class="section-desc">Actual consumption by category. Click any category card to inspect its underlying transactions.</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card glass">
+            <div class="card-title-row">
+              <h3>Category Distribution</h3>
+              <span class="chip" id="topCatChip">—</span>
+            </div>
+            <div class="chart-box">
+              <canvas id="categoryDonutChart"></canvas>
+            </div>
+          </div>
+          <div class="card glass">
+            <div class="card-title-row">
+              <h3>Category Ranking</h3>
+              <span class="chip chip-muted" id="smallCatChip">—</span>
+            </div>
+            <div class="chart-box">
+              <canvas id="categoryBarChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="card glass mt-16">
+          <div class="card-title-row">
+            <h3>Monthly Category Trends</h3>
+            <span class="chip chip-blue">Stacked</span>
+          </div>
+          <div class="chart-box chart-box-tall">
+            <canvas id="categoryMonthlyChart"></canvas>
+          </div>
+        </div>
+
+        <div class="category-cards-grid mt-16" id="categoryCardsGrid"></div>
+      </section>
+
+      <!-- SECTION 04: MONTHLY FINANCIAL JOURNEY -->
+      <section id="section-monthly" class="wrapped-section reveal">
+        <div class="section-header">
+          <div>
+            <div class="section-tag">SECTION 04</div>
+            <h2 class="section-title">Monthly Financial Journey</h2>
+            <p class="section-desc">Month-by-month income, spending, net cash flow, and savings performance.</p>
+          </div>
+          <select id="monthDetailSelector" class="control-select" aria-label="Select month for details"></select>
+        </div>
+
+        <div class="monthly-highlights-grid" id="monthlyHighlightsGrid"></div>
+
+        <div class="grid-2 mt-16">
+          <div class="card glass">
+            <div class="card-title-row"><h3>Income vs Actual Expenses</h3></div>
+            <div class="chart-box">
+              <canvas id="monthlyIncExpChart"></canvas>
+            </div>
+          </div>
+          <div class="card glass">
+            <div class="card-title-row"><h3>Savings &amp; Spending Trend</h3></div>
+            <div class="chart-box">
+              <canvas id="monthlySavingsChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="card glass mt-16">
+          <div class="card-title-row"><h3>Monthly Breakdown Table</h3></div>
+          <div class="table-wrap">
+            <table class="data-table" id="monthlyTable">
+              <thead>
+                <tr>
+                  <th>Month</th>
+                  <th>Income</th>
+                  <th>Expenses</th>
+                  <th>Net Cash Flow</th>
+                  <th>Saved to Reserve</th>
+                  <th>Avg / Day</th>
+                  <th>Transactions</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 05: SPENDING PERSONALITY -->
+      <section id="section-personality" class="wrapped-section reveal">
+        <div class="section-header">
+          <div>
+            <div class="section-tag">SECTION 05</div>
+            <h2 class="section-title">Your Spending Personality</h2>
+            <p class="section-desc">Data-driven behavioral archetype derived from your transaction frequency, size distribution, and consistency.</p>
+          </div>
+        </div>
+
+        <div class="personality-hero glass" id="personalityHero"></div>
+        <div class="stats-row mt-16" id="personalityMetrics"></div>
+      </section>
+
+      <!-- SECTION 06: THE OUTING REPORT -->
+      <section id="section-outings" class="wrapped-section reveal">
+        <div class="section-header">
+          <div>
+            <div class="section-tag">SECTION 06</div>
+            <h2 class="section-title">The Outing Report</h2>
+            <p class="section-desc">Discretionary outings separated from necessary transport, benchmarked against your ৳500–৳600/month target.</p>
+          </div>
+        </div>
+
+        <div class="kpi-grid kpi-grid-4" id="outingKpis"></div>
+        <div class="grid-2 mt-16">
+          <div class="card glass">
+            <div class="card-title-row"><h3>Monthly Outing Trend vs Target</h3></div>
+            <div class="chart-box">
+              <canvas id="outingChart"></canvas>
+            </div>
+          </div>
+          <div class="card glass verdict-card" id="outingVerdictCard"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 07: THE SAVINGS REPORT -->
+      <section id="section-savings" class="wrapped-section reveal">
+        <div class="section-header">
+          <div>
+            <div class="section-tag">SECTION 07</div>
+            <h2 class="section-title">The Savings Report</h2>
+            <p class="section-desc">Tracking your Reserve transfers, withdrawals, balance, and progress toward the ৳5,000/month goal.</p>
+          </div>
+        </div>
+
+        <div class="kpi-grid kpi-grid-4" id="savingsKpis"></div>
+        <div class="card glass mt-16">
+          <div class="card-title-row">
+            <h3>Reserve Transfers &amp; Monthly ৳5,000 Target</h3>
+            <span class="chip chip-green" id="reserveCurrentChip">Reserve: —</span>
+          </div>
+          <div class="chart-box">
+            <canvas id="savingsProgressChart"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 08: THE LENDING DEPARTMENT -->
+      <section id="section-lending" class="wrapped-section reveal">
+        <div class="section-header">
+          <div>
+            <div class="section-tag">SECTION 08</div>
+            <h2 class="section-title">The Lending Department</h2>
+            <p class="section-desc">Peer loans, reimbursements, and recoveries. Money owed to you is tracked separately from available cash.</p>
+          </div>
+        </div>
+
+        <div class="kpi-grid kpi-grid-4" id="lendingKpis"></div>
+        <div class="card glass mt-16">
+          <div class="card-title-row">
+            <h3>Lending &amp; Recovery Ledger</h3>
+            <input type="text" id="lendingSearchInput" class="control-input" placeholder="Search person or note..." />
+          </div>
+          <div class="table-wrap">
+            <table class="data-table" id="lendingTable">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Description</th>
+                  <th>Account</th>
+                  <th>Direction</th>
+                  <th>Amount</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 09: ACCOUNT BREAKDOWN -->
+      <section id="section-accounts" class="wrapped-section reveal">
+        <div class="section-header">
+          <div>
+            <div class="section-tag">SECTION 09</div>
+            <h2 class="section-title">Account Breakdown</h2>
+            <p class="section-desc">How money moves across Pouch, Reserve, Money Bag, BRAC Bank, bKash, and Ammu.</p>
+          </div>
+        </div>
+
+        <div class="accounts-grid" id="accountsGrid"></div>
+        <div class="card glass mt-16">
+          <div class="card-title-row"><h3>Internal Transfer Flow Summary</h3></div>
+          <div class="table-wrap">
+            <table class="data-table" id="transferFlowTable">
+              <thead>
+                <tr>
+                  <th>From Account</th>
+                  <th>To Account</th>
+                  <th>Transfers</th>
+                  <th>Total Moved</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 10: THE BIGGEST MOMENTS -->
+      <section id="section-moments" class="wrapped-section reveal">
+        <div class="section-header">
+          <div>
+            <div class="section-tag">SECTION 10</div>
+            <h2 class="section-title">The Biggest Moments</h2>
+            <p class="section-desc">Highlight reel of the standout financial milestones from your 2026 backup.</p>
+          </div>
+        </div>
+
+        <div class="moments-grid" id="momentsGrid"></div>
+      </section>
+
+      <!-- SECTION 11: FINANCIAL DISCIPLINE SCORE -->
+      <section id="section-discipline" class="wrapped-section reveal">
+        <div class="section-header">
+          <div>
+            <div class="section-tag">SECTION 11</div>
+            <h2 class="section-title">Financial Discipline Score</h2>
+            <p class="section-desc">A transparent score out of 100 evaluating sustainable financial habits — not just spending nothing.</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card glass score-hero-card" id="disciplineHeroCard"></div>
+          <div class="card glass">
+            <div class="card-title-row"><h3>Component Breakdown</h3></div>
+            <div id="disciplineBreakdownList" class="breakdown-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 12: WHAT COULD I HAVE DONE BETTER? -->
+      <section id="section-better" class="wrapped-section reveal">
+        <div class="section-header">
+          <div>
+            <div class="section-tag">SECTION 12</div>
+            <h2 class="section-title">What Could I Have Done Better?</h2>
+            <p class="section-desc">Brutally honest, transaction-backed observations on leaks, wins, and improvements.</p>
+          </div>
+        </div>
+
+        <div class="insights-grid" id="betterInsightsGrid"></div>
+      </section>
+
+      <!-- SECTION 13: MY FINANCIAL FUTURE -->
+      <section id="section-future" class="wrapped-section reveal">
+        <div class="section-header">
+          <div>
+            <div class="section-tag">SECTION 13</div>
+            <h2 class="section-title">My Financial Future</h2>
+            <p class="section-desc">Conservative projections clearly separated from historical actuals. Adjust the monthly savings slider to simulate.</p>
+          </div>
+        </div>
+
+        <div class="card glass">
+          <div class="slider-row">
+            <div>
+              <div class="slider-label">Assumed Monthly Savings</div>
+              <div class="slider-value" id="futureSavingsSliderVal">৳5,000 / mo</div>
+            </div>
+            <input type="range" id="futureSavingsSlider" min="0" max="15000" step="500" value="5000" class="range-slider" />
+          </div>
+          <div class="scenario-grid mt-16" id="scenarioGrid"></div>
+          <div class="chart-box mt-16">
+            <canvas id="futureProjectionChart"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- TRANSACTION LEDGER -->
+      <section id="section-ledger" class="wrapped-section reveal">
+        <div class="section-header">
+          <div>
+            <div class="section-tag">FULL LEDGER</div>
+            <h2 class="section-title">Transaction Explorer</h2>
+            <p class="section-desc">Searchable, sortable record of all imported transactions with classification badges.</p>
+          </div>
+        </div>
+
+        <div class="card glass">
+          <div class="ledger-controls">
+            <input type="text" id="ledgerSearch" class="control-input" placeholder="Search description, note, category..." />
+            <select id="ledgerTypeFilter" class="control-select">
+              <option value="all">All Classifications</option>
+              <option value="income">Income</option>
+              <option value="expense">Expense</option>
+              <option value="transfer">Internal Transfer</option>
+              <option value="passthrough">Pass-Through / Excluded</option>
+              <option value="lending">Lending / Recovery</option>
+            </select>
+            <span class="chip chip-muted" id="ledgerCountChip">0 rows</span>
+          </div>
+          <div class="table-wrap mt-12">
+            <table class="data-table" id="ledgerTable">
+              <thead>
+                <tr>
+                  <th data-sort="date" class="sortable">Date</th>
+                  <th data-sort="description" class="sortable">Description</th>
+                  <th data-sort="categoryName" class="sortable">Category</th>
+                  <th data-sort="accountName" class="sortable">Account</th>
+                  <th data-sort="classification" class="sortable">Class</th>
+                  <th data-sort="amount" class="sortable text-right">Amount</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- METHODOLOGY -->
+      <section id="section-methodology" class="wrapped-section reveal">
+        <div class="section-header">
+          <div>
+            <div class="section-tag">TRANSPARENCY</div>
+            <h2 class="section-title">Methodology &amp; Data Integrity</h2>
+            <p class="section-desc">How every metric in this report is calculated from your Expensy backup.</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card glass">
+            <h3>Classification Rules</h3>
+            <ul class="method-list">
+              <li><strong>Internal Transfers:</strong> Transactions with <code>transfer_group_id</code> or matching <code>Transfer out</code> / <code>Transfer in</code> descriptions are paired and excluded from income &amp; expenses.</li>
+              <li><strong>Pass-Through Exclusions:</strong> Friend-related tuition payments (e.g., <code>Monir Beton</code>, <code>Monir Tution Fee</code>, <code>Mistak</code>) are flagged as pass-through so they do not inflate personal consumption.</li>
+              <li><strong>Anomaly Dates:</strong> Placeholder dates (such as year <code>2000-01-01</code> adjustment records) are excluded from the reporting date span and disclosed in the Data Validation Report.</li>
+              <li><strong>Lending &amp; Reimbursements:</strong> Entries mentioning loans, bills collected from friends, or repayments are separated in the Lending Department.</li>
+            </ul>
+          </div>
+          <div class="card glass">
+            <h3>Core Formula Definitions</h3>
+            <ul class="method-list">
+              <li><strong>Net Cash Flow:</strong> Total Actual Income − Total Actual Expenses (excluding transfers &amp; pass-throughs).</li>
+              <li><strong>Reserve Savings:</strong> Sum of transfers into the <code>Reserve</code> account minus transfers out of <code>Reserve</code>.</li>
+              <li><strong>Savings Rate:</strong> (Net Cash Flow ÷ Total Actual Income) × 100, or Reserve Net Additions where applicable.</li>
+              <li><strong>Average Daily Spending:</strong> Total Actual Expenses ÷ active reporting days covered.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Data Validation Modal -->
+  <div class="modal-backdrop hidden" id="validationModal">
+    <div class="modal-card glass">
+      <div class="card-title-row">
+        <h3>Data Validation Report</h3>
+        <button class="icon-btn" id="closeValidationModal" aria-label="Close modal">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <div id="validationReportContent"></div>
+    </div>
+  </div>
+
+  <!-- Wrapped Storytelling Overlay -->
+  <div class="story-overlay hidden" id="storyOverlay">
+    <div class="story-progress" id="storyProgress"></div>
+    <button class="icon-btn story-close" id="closeStoryBtn" aria-label="Close story">
+      <i data-lucide="x"></i>
+    </button>
+    <div class="story-slide-container" id="storySlideContainer"></div>
+    <div class="story-controls">
+      <button class="btn btn-secondary" id="storyPrevBtn"><i data-lucide="chevron-left"></i> Prev</button>
+      <span id="storyCounter" class="story-counter">1 / 6</span>
+      <button class="btn btn-primary" id="storyNextBtn">Next <i data-lucide="chevron-right"></i></button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
